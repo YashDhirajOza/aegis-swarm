@@ -13,6 +13,8 @@ A 3D simulation of one defence idea: instead of one large interceptor, a swarm o
 - **Use 5 cameras:** orbit, drone first-person, missile seeker, base, and an automatic director
 - **Also:** radar scope, infrared view, seeker picture-in-picture, sound generated in code, replay of the last seconds, and a debrief after each fight
 
+**[Open the simulation](https://aegis-swarm-eight.vercel.app)** in a browser, no install needed. A phone works, but a desktop with a mouse is better: you can drag to orbit and use the keys below.
+
 ## Run it
 
 ```bash

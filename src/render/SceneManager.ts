@@ -196,10 +196,11 @@ export class SceneManager {
   }
 
   private renderSeekerPiP(screenWidth: number, screenHeight: number) {
-    const pipW = Math.floor(Math.min(260, screenWidth * 0.25));
-    const pipH = Math.floor(pipW * (9 / 16));
-    const pipX = 24;
-    const pipY = 32;
+    // Must match the HTML frame in OpticalSeekerOverlay: w-64 h-36 at bottom-20 right-4.
+    const pipW = 256;
+    const pipH = 144;
+    const pipX = Math.max(0, screenWidth - pipW - 16);
+    const pipY = 80;
 
     this.renderer.setScissorTest(true);
     this.renderer.setScissor(pipX, pipY, pipW, pipH);

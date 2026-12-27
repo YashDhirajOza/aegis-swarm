@@ -28,7 +28,7 @@ export const DVRControls: React.FC<DVRControlsProps> = ({
   const timeOffset = isLive ? 0 : (1.0 - scrubProgress) * bufferDuration;
 
   return (
-    <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-950/85 border border-cyan-500/40 shadow-glow-cyan backdrop-blur-xl pointer-events-auto select-none font-mono">
+    <div className="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 hidden md:flex items-center gap-3 px-4 py-2 rounded-2xl bg-slate-950/85 border border-cyan-500/40 shadow-glow-cyan backdrop-blur-xl pointer-events-auto select-none font-mono">
       {/* Live / Replay Status Indicator */}
       <div className="flex items-center gap-1.5 min-w-24">
         {isLive ? (

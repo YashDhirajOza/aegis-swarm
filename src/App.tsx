@@ -67,8 +67,10 @@ export const App: React.FC = () => {
 
   // Tactical HUD immersion & Dock Collapse states
   const [isHudVisible, setIsHudVisible] = useState(true);
-  const [isLeftDockCollapsed, setIsLeftDockCollapsed] = useState(false);
-  const [isRightDockCollapsed, setIsRightDockCollapsed] = useState(false);
+  // Phones and small tablets open with both docks shut, so the 3D view is not buried under the HUD.
+  const isNarrowScreen = typeof window !== 'undefined' && window.matchMedia('(max-width: 1024px)').matches;
+  const [isLeftDockCollapsed, setIsLeftDockCollapsed] = useState(isNarrowScreen);
+  const [isRightDockCollapsed, setIsRightDockCollapsed] = useState(isNarrowScreen);
   const [rightDockTab, setRightDockTab] = useState<ControlPanelTab>('MISSIONS');
 
   // AAA Visual Features States
@@ -539,7 +541,7 @@ export const App: React.FC = () => {
 
       {/* Left Dock: AESA Radar Scope + Threat Matrix with collapse/expand */}
       <div 
-        className={`fixed top-14 left-4 z-20 pointer-events-auto transition-all duration-300 ${
+        className={`fixed top-14 left-4 z-20 pointer-events-auto transition-all duration-300 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-7rem)] overflow-y-auto overflow-x-hidden ${
           isHudVisible ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0 pointer-events-none'
         }`}
       >
@@ -555,7 +557,7 @@ export const App: React.FC = () => {
 
       {/* Right Dock: Compact Tabbed Floating Glass Dock ([MISSIONS], [SWARM C2], [CAMERAS]) */}
       <div 
-        className={`fixed top-14 right-4 z-20 pointer-events-auto transition-all duration-300 ${
+        className={`fixed top-14 right-4 z-20 pointer-events-auto transition-all duration-300 max-w-[calc(100vw-2rem)] max-h-[calc(100vh-7rem)] overflow-y-auto overflow-x-hidden ${
           isHudVisible ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0 pointer-events-none'
         }`}
       >

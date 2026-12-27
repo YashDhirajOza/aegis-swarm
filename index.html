@@ -4,14 +4,38 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/shield.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AEGIS-SWARM // Autonomous Drone Interceptor Defense C2</title>
+    <title>AEGIS-SWARM: a drone swarm against missiles, in your browser</title>
+    <meta name="description" content="A 3D simulation where 35 drones share out incoming missiles between them. Five attacks, five cameras, and proportional navigation guidance. By Yash Oza." />
+    <meta name="theme-color" content="#020617" />
+    <link rel="canonical" href="https://aegis-swarm-eight.vercel.app/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="AEGIS-SWARM: a drone swarm against missiles" />
+    <meta property="og:description" content="Pick an attack and watch 35 drones divide the incoming missiles between them. A 3D simulation in React, TypeScript and Three.js." />
+    <meta property="og:url" content="https://aegis-swarm-eight.vercel.app/" />
+    <meta property="og:image" content="https://aegis-swarm-eight.vercel.app/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://aegis-swarm-eight.vercel.app/og.jpg" />
+
     <!-- Google Fonts for Tactical HUD Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <style>
+      /* Shown until React mounts: the bundle and the 3D scene take a moment on a cold load. */
+      #boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#000;color:#67e8f9;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.12em;font-size:13px;z-index:60}
+      #boot b{font-weight:700;font-size:15px;letter-spacing:.2em}
+      #boot i{display:block;width:170px;height:2px;background:#164e63;overflow:hidden;font-style:normal}
+      #boot i::after{content:"";display:block;width:40%;height:100%;background:#22d3ee;animation:boot 1.1s ease-in-out infinite}
+      @keyframes boot{0%{transform:translateX(-100%)}100%{transform:translateX(350%)}}
+      #root:not(:empty)+#boot{display:none}
+      @media (prefers-reduced-motion:reduce){#boot i::after{animation:none;width:100%}}
+    </style>
   </head>
   <body class="bg-black text-slate-100 overflow-hidden select-none m-0 p-0 font-mono">
     <div id="root"></div>
+    <div id="boot"><b>AEGIS-SWARM</b><span>STARTING THE DEFENCE GRID</span><i></i></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

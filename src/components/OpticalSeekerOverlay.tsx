@@ -22,7 +22,7 @@ export const OpticalSeekerOverlay: React.FC<OpticalSeekerOverlayProps> = ({
     return (
       <button
         onClick={onToggleVisible}
-        className="fixed bottom-8 left-6 z-20 px-2.5 py-1 rounded-lg bg-slate-900/85 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/80 text-[10px] font-mono flex items-center gap-1.5 shadow-glow-cyan backdrop-blur-md"
+        className="fixed bottom-20 right-4 z-20 px-2.5 py-1 rounded-lg bg-slate-900/85 border border-cyan-500/40 text-cyan-300 hover:bg-cyan-950/80 text-[10px] font-mono flex items-center gap-1.5 shadow-glow-cyan backdrop-blur-md"
         title="Open Optical Seeker Nose Camera (PiP)"
       >
         <Eye className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
@@ -32,7 +32,7 @@ export const OpticalSeekerOverlay: React.FC<OpticalSeekerOverlayProps> = ({
   }
 
   return (
-    <div className="fixed bottom-8 left-6 z-20 w-64 h-36 rounded-xl border border-cyan-500/60 bg-black/40 backdrop-blur-xs shadow-glow-cyan pointer-events-none overflow-hidden select-none">
+    <div className="fixed bottom-20 right-4 z-20 w-64 h-36 rounded-xl border border-cyan-500/60 bg-black/40 backdrop-blur-xs shadow-glow-cyan pointer-events-none overflow-hidden select-none">
       {/* Tactical Seeker HUD Overlays */}
       <div className="absolute inset-0 p-2 flex flex-col justify-between">
         {/* Top Header */}

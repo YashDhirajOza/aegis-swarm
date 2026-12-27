@@ -66,16 +66,16 @@ export const TelemetryOverlay: React.FC<TelemetryOverlayProps> = ({
         isHudVisible ? 'translate-y-0 opacity-100' : '-translate-y-full opacity-0 pointer-events-none'
       }`}>
         {/* Left: Brand & Status */}
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2 min-w-0">
             <div className="w-8 h-8 rounded-lg bg-cyan-950 border border-cyan-400 flex items-center justify-center shadow-glow-cyan">
               <Shield className="w-5 h-5 text-cyan-400 animate-pulse" />
             </div>
             <div>
-              <div className="font-orbitron font-extrabold text-sm tracking-widest text-cyan-300">
+              <div className="hidden sm:block font-orbitron font-extrabold text-sm tracking-widest text-cyan-300 whitespace-nowrap">
                 AEGIS-SWARM
               </div>
-              <div className="text-[9px] font-mono text-slate-400 tracking-wider">
+              <div className="hidden lg:block text-[9px] font-mono text-slate-400 tracking-wider whitespace-nowrap">
                 AUTONOMOUS AIR DEFENSE GRID // C2
               </div>
             </div>
@@ -84,16 +84,16 @@ export const TelemetryOverlay: React.FC<TelemetryOverlayProps> = ({
           <div className="h-6 w-px bg-slate-800 hidden md:block" />
 
           {/* DEFCON Indicator */}
-          <div className="flex items-center gap-2 px-2.5 py-1 rounded bg-slate-900/80 border border-slate-800">
+          <div className="hidden md:flex items-center gap-2 px-2.5 py-1 rounded bg-slate-900/80 border border-slate-800">
             <div className={`w-2.5 h-2.5 rounded-full ${stats.missilesPenetrated > 0 ? 'bg-red-500 animate-ping' : 'bg-emerald-400 animate-pulse'}`} />
-            <span className="font-orbitron font-bold text-[11px] text-slate-200">
+            <span className="font-orbitron font-bold text-[11px] text-slate-200 whitespace-nowrap">
               {stats.baseHealth <= 20 ? 'DEFCON 1 // BASE CRITICAL' : stats.totalMissiles > stats.interceptedMissiles ? 'DEFCON 2 // ACTIVE COMBAT' : 'DEFCON 4 // PATROL NORMAL'}
             </span>
           </div>
         </div>
 
         {/* Center: Live Stats Counters */}
-        <div className="hidden lg:flex items-center gap-5 font-mono text-xs">
+        <div className="hidden 2xl:flex items-center gap-5 font-mono text-xs whitespace-nowrap">
           <div className="flex items-center gap-2">
             <Target className="w-4 h-4 text-cyan-400" />
             <div>
@@ -143,7 +143,7 @@ export const TelemetryOverlay: React.FC<TelemetryOverlayProps> = ({
         </div>
 
         {/* Right: Controls & Help */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           {onToggleFlir && (
             <button
               onClick={onToggleFlir}
@@ -224,7 +224,7 @@ export const TelemetryOverlay: React.FC<TelemetryOverlayProps> = ({
 
       {/* Dynamic Kill / Intercept Alert Banner */}
       {showKillBanner && recentIntercept && (
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none animate-bounce">
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-30 pointer-events-none animate-bounce max-w-[min(90vw,30rem)]">
           <div className="px-5 py-2 rounded-xl bg-cyan-950/95 border-2 border-cyan-400 text-cyan-200 shadow-glow-cyan backdrop-blur-md flex items-center gap-3">
             <Crosshair className="w-5 h-5 text-cyan-300 animate-spin" />
             <div>
@@ -243,9 +243,9 @@ export const TelemetryOverlay: React.FC<TelemetryOverlayProps> = ({
       <footer className={`fixed bottom-0 left-0 right-0 z-10 pointer-events-none flex items-center justify-between px-5 py-2 bg-gradient-to-t from-black/90 via-slate-950/80 to-transparent text-[11px] font-mono text-slate-400 transition-all duration-300 ${
         isHudVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'
       }`}>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-4 min-w-0 truncate">
           <span className="text-cyan-400">ALGORITHM:</span>
-          <span>Augmented Proportional Navigation (APN N=4.4 with Accel Compensation)</span>
+          <span className="truncate">Augmented Proportional Navigation (APN N=4.4 with Accel Compensation)</span>
           <span className="hidden md:inline">• Standoff Breakaway Evasion</span>
           <span className="hidden md:inline">• Multi-Agent Lead/Wingman Auction</span>
         </div>
