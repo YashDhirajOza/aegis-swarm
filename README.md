@@ -1,6 +1,6 @@
 # AEGIS-SWARM: a drone swarm that stops missiles, in your browser
 
-<p align="center"><img src="docs/screenshot.jpg" alt="Radar scope, threat list and a 3D view of drones closing in on incoming missiles above a base" width="100%"></p>
+<p align="center"><img src="docs/demo.webp" alt="Thirty-five drones dividing an incoming missile salvo between them, with the radar scope and threat list" width="100%"></p>
 
 A 3D simulation of one defence idea: instead of one large interceptor, a swarm of small drones meets every incoming missile. Pick an attack, watch the swarm share out the targets, and replay the fight afterwards.
 
